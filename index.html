@@ -1251,6 +1251,17 @@ body.cinematic-ready nav {
     box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
     transition: border-color 0.28s ease, transform 0.28s ease, box-shadow 0.28s ease, background 0.28s ease;
   }
+  .experience-entry-frame-hotspot {
+    position: absolute;
+    right: 1.5rem;
+    top: 50%;
+    width: 88px;
+    aspect-ratio: 1 / 1;
+    transform: translateY(-50%) rotate(4deg);
+    border-radius: 0.9rem;
+    z-index: 3;
+    cursor: none;
+  }
   .experience-entry[data-experience="k1000"]::after {
     background:
       url('utlis/k1000logo.jpg') center / cover no-repeat,
@@ -1760,6 +1771,31 @@ body.cinematic-ready nav {
     overflow: hidden;
   }
 
+  /* Global text visibility boost */
+  .hero-sub,
+  .about-text p,
+  .experience-work-item,
+  .project-desc,
+  .contact-sub,
+  .expeience-entry-company-decription,
+  .experience-detail-meta,
+  .about-metric-label {
+    color: rgba(255, 198, 152, 0.95) !important;
+  }
+
+  .nav-links a,
+  .section-label,
+  .contact-link {
+    color: rgba(255, 186, 132, 0.95) !important;
+  }
+
+  .experience-detail-subrole,
+  .project-meta,
+  footer,
+  #status {
+    color: rgba(255, 176, 114, 0.96) !important;
+  }
+
 </style>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -1876,18 +1912,21 @@ body.cinematic-ready nav {
     <div class="experience-shell reveal">
       <div class="experience-list" role="tablist" aria-label="Experience history">
         <button class="experience-entry active" type="button" data-experience="k1000" aria-pressed="true">
+          <span class="experience-entry-frame-hotspot" data-link="https://k-1000.vercel.app/" aria-hidden="true"></span>
           <div class="experience-entry-text">
             <div class="experience-entry-company">K1000</div>
             <div class="expeience-entry-company-decription">Research & Development Organization of KIIT</div>
           </div>
         </button>
         <button class="experience-entry" type="button" data-experience="cybervault" aria-pressed="false">
+          <span class="experience-entry-frame-hotspot" aria-hidden="true"></span>
           <div class="experience-entry-text">
             <div class="experience-entry-company">CyberVault</div>
             <div class="expeience-entry-company-decription">Cyber Security Society of KIIT</div>
           </div>
         </button>
         <button class="experience-entry" type="button" data-experience="elabs" aria-pressed="false">
+          <span class="experience-entry-frame-hotspot" data-link="https://elabskiit.in/" aria-hidden="true"></span>
           <div class="experience-entry-text">
             <div class="experience-entry-company">ELabs</div>
             <div class="expeience-entry-company-decription">Electronics Society of KIIT</div>
@@ -2330,6 +2369,7 @@ body.cinematic-ready nav {
     align-items: center;
     justify-content: center;
     cursor: none;
+    pointer-events: auto;
     transition: transform 0.3s ease, opacity 0.75s ease, filter 0.75s ease;
   }
 
@@ -2658,6 +2698,183 @@ body.cinematic-ready nav {
     box-shadow: none;
   }
 
+  /* ── VAULT RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    body {
+      cursor: auto !important;
+    }
+
+    #cursor,
+    #cursor-ring {
+      display: none !important;
+    }
+
+    a,
+    button,
+    [role="button"],
+    .folder-item,
+    #vault-door {
+      cursor: pointer !important;
+    }
+
+    #folder-grid {
+      width: min(94vw, 760px);
+      gap: 0 16px;
+      padding: 10px 8px 14px;
+      top: 52%;
+    }
+
+    .folder-icon,
+    .close-vault-btn {
+      width: 128px;
+      height: 104px;
+      min-height: 104px;
+    }
+
+    .folder-item {
+      gap: 6px;
+    }
+
+    .folder-label {
+      font-size: 13px;
+      max-width: 102px;
+    }
+
+    #folder-grid .folder-item:not(.archive-item) {
+      transform: translateY(-28px);
+    }
+
+    #folder-grid .folder-item:not(.archive-item):hover {
+      transform: translateY(-28px) scale(1.08);
+    }
+  }
+
+  @media (max-width: 768px) {
+    #vault-wrap {
+      width: min(92vw, 520px);
+      height: min(92vw, 520px);
+      min-width: 320px;
+      min-height: 320px;
+    }
+
+    #folder-grid {
+      width: min(96vw, 520px);
+      gap: 0 10px;
+      padding: 8px 6px 12px;
+      top: 53%;
+    }
+
+    .folder-icon,
+    .close-vault-btn {
+      width: 102px;
+      height: 84px;
+      min-height: 84px;
+    }
+
+    .folder-label {
+      font-size: 12px;
+      max-width: 86px;
+    }
+
+    #folder-grid .folder-item:not(.archive-item) {
+      transform: translateY(-20px);
+    }
+
+    #folder-grid .folder-item:not(.archive-item):hover {
+      transform: translateY(-20px) scale(1.05);
+    }
+
+    #status {
+      bottom: 24px;
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+
+    #open-btn {
+      bottom: 62px;
+      padding: 7px 16px;
+      font-size: 10px;
+      letter-spacing: 1.6px;
+    }
+
+    #folder-page {
+      overflow-y: auto;
+    }
+
+    .folder-page-top {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: start;
+      gap: 10px 10px;
+      padding: 14px 12px 8px;
+    }
+
+    .folder-page-heading {
+      min-width: 0;
+      gap: 8px;
+    }
+
+    #folder-page-title {
+      font-size: 22px;
+      letter-spacing: 1px;
+      line-height: 1;
+    }
+
+    .events-select-wrap {
+      position: static;
+      transform: none;
+      width: 100%;
+      max-width: none;
+    }
+
+    #events-dropdown {
+      min-width: 0;
+      max-width: none;
+      width: 100%;
+    }
+
+    #events-dropdown-trigger {
+      font-size: 12px;
+      padding: 9px 36px 9px 10px;
+    }
+
+    #folder-page-back {
+      padding: 8px 10px;
+      font-size: 10px;
+      letter-spacing: 1px;
+      white-space: nowrap;
+      align-self: start;
+    }
+
+    #hover-image-name {
+      top: 90px;
+      max-width: calc(100vw - 24px);
+      font-size: 12px;
+      padding: 8px 10px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .folder-page-top {
+      grid-template-columns: 1fr;
+      gap: 8px;
+      padding: 12px 10px 6px;
+    }
+
+    #folder-page-back {
+      width: fit-content;
+      justify-self: end;
+    }
+
+    #folder-page-title {
+      font-size: 20px;
+    }
+
+    #events-dropdown-trigger {
+      font-size: 11px;
+    }
+  }
+
   /* ── STATUS TEXT ── */
   #status {
     position: fixed;
@@ -2786,6 +3003,19 @@ body.cinematic-ready nav {
       0 10px 40px rgba(0, 0, 0, 0.65);
     background: rgba(6, 12, 20, 0.8);
   }
+  #image-lightbox-video {
+    max-width: min(92vw, 1400px);
+    max-height: 88vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border: 1px solid rgba(255, 206, 160, 0.8);
+    box-shadow:
+      0 0 34px rgba(242, 92, 5, 0.26),
+      0 10px 40px rgba(0, 0, 0, 0.65);
+    background: rgba(6, 12, 20, 0.8);
+    display: none;
+  }
 
   #image-lightbox-close {
     position: absolute;
@@ -2838,13 +3068,38 @@ body.cinematic-ready nav {
   }
 
   .photo-frame:hover {
-    transform: translate(-50%, -50%) scale(1.85);
-    z-index: 2;
-    border-color: rgba(255, 214, 170, 1);
-    box-shadow:
-      0 0 16px rgba(255,157,61,0.55),
-      0 0 34px rgba(242,92,5,0.3);
-    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    border-color: rgba(255, 200, 150, 0.86);
+    box-shadow: none;
+    opacity: 0.9;
+  }
+  .frame-nav-controls {
+    position: absolute;
+    left: 50%;
+    bottom: 34px;
+    transform: translateX(-50%);
+    z-index: 4;
+    display: inline-flex;
+    gap: 10px;
+    pointer-events: auto;
+  }
+  .frame-nav-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 999px;
+    border: 1px solid rgba(242,92,5,0.58);
+    background: rgba(12, 26, 44, 0.72);
+    color: rgba(255, 208, 168, 0.96);
+    font-size: 18px;
+    line-height: 1;
+    cursor: none;
+    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+  }
+  .frame-nav-btn:hover {
+    border-color: rgba(255,157,61,0.95);
+    color: rgba(255,236,212,1);
+    background: rgba(18, 36, 56, 0.88);
+    transform: translateY(-1px);
   }
 
   .folder-page-top {
@@ -3028,6 +3283,101 @@ body.cinematic-ready nav {
     pointer-events: none;
     transition: opacity 0.35s ease;
   }
+  body.folder-grid-active #bg-canvas {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  /* Vault page text visibility boost */
+  #folder-page-title,
+  #events-dropdown-trigger,
+  .events-option,
+  .folder-label,
+  #folder-page-back,
+  #hover-image-name {
+    color: rgba(255, 192, 138, 0.98) !important;
+    text-shadow: 0 0 8px rgba(242,92,5,0.22);
+  }
+
+  #events-dropdown-trigger,
+  #events-dropdown-menu,
+  #folder-page-back {
+    border-color: rgba(255, 157, 61, 0.88) !important;
+  }
+
+  /* Final responsive overrides for vault grid page header */
+  @media (max-width: 1024px) {
+    .folder-page-top {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: start;
+      gap: 10px;
+      padding: 16px 16px 8px;
+    }
+
+    .folder-page-heading {
+      min-width: 0;
+      gap: 8px;
+    }
+
+    #folder-page-title {
+      font-size: 24px;
+      letter-spacing: 1px;
+      line-height: 1;
+    }
+
+    .events-select-wrap {
+      position: static;
+      transform: none;
+      width: 100%;
+      max-width: none;
+    }
+
+    #events-dropdown {
+      min-width: 0;
+      max-width: none;
+      width: 100%;
+    }
+
+    #events-dropdown-trigger {
+      font-size: 12px;
+      padding: 9px 34px 9px 10px;
+    }
+
+    #folder-page-back {
+      white-space: nowrap;
+      align-self: start;
+      font-size: 10px;
+      letter-spacing: 1px;
+      padding: 8px 10px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    #folder-page {
+      overflow-y: auto;
+    }
+
+    .folder-page-top {
+      grid-template-columns: 1fr;
+      gap: 8px;
+      padding: 12px 10px 6px;
+    }
+
+    #folder-page-title {
+      font-size: 20px;
+    }
+
+    #folder-page-back {
+      justify-self: end;
+      width: fit-content;
+    }
+
+    #events-dropdown-trigger {
+      font-size: 11px;
+    }
+  }
 </style>
 </head>
 <body>
@@ -3110,6 +3460,7 @@ body.cinematic-ready nav {
   <div id="image-lightbox" aria-hidden="true">
     <button id="image-lightbox-close" type="button" aria-label="Close preview">&times;</button>
     <img id="image-lightbox-img" alt="Expanded vault image">
+    <video id="image-lightbox-video" playsinline controls></video>
   </div>
   <div class="folder-page-top">
     <div class="folder-page-heading">
@@ -3143,18 +3494,26 @@ body.cinematic-ready nav {
 <script>
 /* ─── LAVA PARTICLE BACKGROUND ─── */
 const CONFIG = {
-  PARTICLE_COUNT:   220,
+  BASE_PARTICLE_COUNT: 300,
   CONNECTION_DIST:  120,
   REPULSION_DIST:   120,
   REPULSION_FORCE:  0.8,
   SPEED:            0.3,
   MIN_RADIUS:       0.7,
   MAX_RADIUS:       2.5,
-  MIN_OPACITY:      0.22,
-  MAX_OPACITY:      0.62,
+  MIN_OPACITY:      0.18,
+  MAX_OPACITY:      0.52,
   LINE_OPACITY:     0.22,
   COLORS: ['242,92,5','255,157,61'],
 };
+function getResponsiveParticleCount(baseCount) {
+  const desktopArea = 1920 * 1080;
+  const currentArea = Math.max(window.innerWidth * window.innerHeight, 1);
+  const areaScale = Math.min(1, currentArea / desktopArea);
+  const minCount = 70;
+  return Math.max(minCount, Math.round(baseCount * areaScale));
+}
+const responsiveVaultParticleCount = getResponsiveParticleCount(CONFIG.BASE_PARTICLE_COUNT);
 
 const canvas = document.getElementById('bg-canvas');
 const ctx    = canvas.getContext('2d');
@@ -3209,7 +3568,7 @@ document.addEventListener('mouseleave', () => { mouse.x = -9999; mouse.y = -9999
 
 function rand(a, b) { return Math.random() * (b - a) + a; }
 
-for (let i = 0; i < CONFIG.PARTICLE_COUNT; i++) {
+for (let i = 0; i < responsiveVaultParticleCount; i++) {
   const s = CONFIG.SPEED;
   particles.push({
     x: rand(0, window.innerWidth), y: rand(0, window.innerHeight),
@@ -3273,6 +3632,7 @@ const eventsOptionButtons = document.querySelectorAll('.events-option');
 const folderPageBackBtn = document.getElementById('folder-page-back');
 const imageLightbox = document.getElementById('image-lightbox');
 const imageLightboxImg = document.getElementById('image-lightbox-img');
+const imageLightboxVideo = document.getElementById('image-lightbox-video');
 const imageLightboxCloseBtn = document.getElementById('image-lightbox-close');
 const folderItems = document.querySelectorAll('#folder-grid .folder-item:not(.archive-item)');
 const MAIN_PORTFOLIO_URL = './Aryan De - Portfolio.html';
@@ -3285,14 +3645,12 @@ function buildAssetPaths(relativePath) {
 }
 
 function buildEventImageSeries(eventFolderName, filePrefix, count) {
-  const extensions = ['jpg', 'jpeg', 'png', 'webp'];
+  const extensions = ['jpg', 'jpeg', 'png', 'webp', 'mp4', 'webm', 'mov', 'm4v'];
   const series = [];
   for (let i = 1; i <= count; i++) {
-    const candidatePaths = [];
     for (const ext of extensions) {
-      candidatePaths.push(...buildAssetPaths(`events/${eventFolderName}/${filePrefix}-${i}.${ext}`));
+      series.push(buildAssetPaths(`events/${eventFolderName}/${filePrefix}-${i}.${ext}`));
     }
-    series.push(candidatePaths);
   }
   return series;
 }
@@ -3325,6 +3683,10 @@ const EVENT_IMAGE_MAP = {
 };
 let currentFolderName = 'Folder';
 let currentSelectedEvent = 'KIIT Fest 9.0';
+let vaultFrameAdvanceTimer;
+let vaultFrameCycleToken = 0;
+let vaultLightboxOpen = false;
+let resumeVaultFrameCarousel = null;
 
 // Place bolt ring dots
 const ring = document.getElementById('bolt-ring');
@@ -3343,12 +3705,14 @@ for (let i = 0; i < boltCount; i++) {
 let opened = false;
 
 openBtn.addEventListener('click', openVault);
-closeVaultBtn.addEventListener('click', closeVault);
-folderPageBackBtn.addEventListener('click', closeFolderPage);
-imageLightboxCloseBtn.addEventListener('click', closeImagePopup);
-eventsDropdownTrigger.addEventListener('click', () => {
-  toggleEventsDropdown();
-});
+if (closeVaultBtn) closeVaultBtn.addEventListener('click', closeVault);
+if (folderPageBackBtn) folderPageBackBtn.addEventListener('click', closeFolderPage);
+if (imageLightboxCloseBtn) imageLightboxCloseBtn.addEventListener('click', closeImagePopup);
+if (eventsDropdownTrigger) {
+  eventsDropdownTrigger.addEventListener('click', () => {
+    toggleEventsDropdown();
+  });
+}
 eventsOptionButtons.forEach(optionBtn => {
   optionBtn.addEventListener('click', () => {
     selectEventOption(optionBtn.dataset.value || optionBtn.textContent.trim());
@@ -3356,7 +3720,7 @@ eventsOptionButtons.forEach(optionBtn => {
   });
 });
 document.addEventListener('click', e => {
-  if (!eventsDropdown.contains(e.target)) {
+  if (eventsDropdown && !eventsDropdown.contains(e.target)) {
     closeEventsDropdown();
   }
 });
@@ -3476,21 +3840,11 @@ function selectEventOption(value) {
 }
 
 function renderRandomPhotoFrames(folderName = currentFolderName) {
+  vaultFrameCycleToken += 1;
+  const cycleToken = vaultFrameCycleToken;
+  clearTimeout(vaultFrameAdvanceTimer);
   folderPhotoLayer.innerHTML = '';
   hideHoverImageName();
-  const cols = Math.max(8, Math.floor(window.innerWidth / GRID_CELL_SIZE));
-  const rows = Math.max(6, Math.floor(window.innerHeight / GRID_CELL_SIZE));
-  const reservedTopRows = 2;
-  const candidateCells = [];
-
-  // Keep a one-cell safety margin so edge grid boxes never get frames.
-  for (let row = reservedTopRows; row < rows - 1; row++) {
-    for (let col = 1; col < cols - 1; col++) {
-      candidateCells.push({ col, row });
-    }
-  }
-
-  shuffle(candidateCells);
   const normalizedName = folderName.trim().toLowerCase();
   let imagePool = DEFAULT_FOLDER_IMAGES;
   if (normalizedName === 'certificates') {
@@ -3498,71 +3852,183 @@ function renderRandomPhotoFrames(folderName = currentFolderName) {
   } else if (normalizedName === 'events') {
     imagePool = EVENT_IMAGE_MAP[currentSelectedEvent] || [];
   }
+
   const imageCandidates = shuffle(imagePool.map(paths => [...paths]));
+  if (!imageCandidates.length) return;
 
-  // Keep frames separated so adjacent/consecutive grid cells are not both occupied.
-  const selectedCells = [];
-  const selectedCellKeys = new Set();
-  for (const cell of candidateCells) {
-    const touchesExisting = selectedCells.some(used => (
-      Math.abs(used.col - cell.col) <= 1 && Math.abs(used.row - cell.row) <= 1
-    ));
-    if (!touchesExisting) {
-      selectedCells.push(cell);
-      selectedCellKeys.add(`${cell.col}-${cell.row}`);
-    }
-    if (selectedCells.length >= imageCandidates.length) break;
-  }
+  const frame = document.createElement('div');
+  frame.className = 'photo-frame';
+  frame.style.left = '50%';
+  frame.style.top = '55%';
+  frame.style.width = 'auto';
+  frame.style.height = 'auto';
+  frame.style.maxWidth = 'min(80vw, 960px)';
+  frame.style.maxHeight = 'min(62vh, 560px)';
 
-  // If image count is high, fill remaining slots even if cells become consecutive.
-  if (selectedCells.length < imageCandidates.length) {
-    for (const cell of candidateCells) {
-      const key = `${cell.col}-${cell.row}`;
-      if (selectedCellKeys.has(key)) continue;
-      selectedCells.push(cell);
-      selectedCellKeys.add(key);
-      if (selectedCells.length >= imageCandidates.length) break;
-    }
-  }
+  const img = document.createElement('img');
+  img.style.width = 'auto';
+  img.style.height = 'auto';
+  img.style.maxWidth = '100%';
+  img.style.maxHeight = '100%';
+  img.style.objectFit = 'contain';
+  img.alt = 'Vault memory';
+  img.loading = 'eager';
 
-  const frameCount = Math.min(selectedCells.length, imageCandidates.length);
+  const video = document.createElement('video');
+  video.style.width = 'auto';
+  video.style.height = 'auto';
+  video.style.maxWidth = '100%';
+  video.style.maxHeight = '100%';
+  video.style.objectFit = 'contain';
+  video.muted = true;
+  video.playsInline = true;
+  video.autoplay = true;
+  video.controls = false;
+  video.style.display = 'none';
 
-  for (let i = 0; i < frameCount; i++) {
-    const cell = selectedCells[i];
-    const frame = document.createElement('div');
-    frame.className = 'photo-frame';
-    frame.style.left = `${cell.col * GRID_CELL_SIZE + GRID_CELL_SIZE / 2}px`;
-    frame.style.top = `${cell.row * GRID_CELL_SIZE + GRID_CELL_SIZE / 2}px`;
+  frame.appendChild(img);
+  frame.appendChild(video);
+  const navControls = document.createElement('div');
+  navControls.className = 'frame-nav-controls';
+  const prevBtn = document.createElement('button');
+  prevBtn.type = 'button';
+  prevBtn.className = 'frame-nav-btn';
+  prevBtn.setAttribute('aria-label', 'Previous media');
+  prevBtn.textContent = '←';
+  const nextBtn = document.createElement('button');
+  nextBtn.type = 'button';
+  nextBtn.className = 'frame-nav-btn';
+  nextBtn.setAttribute('aria-label', 'Next media');
+  nextBtn.textContent = '→';
+  navControls.appendChild(prevBtn);
+  navControls.appendChild(nextBtn);
 
-    const width = GRID_CELL_SIZE - 12;
-    const height = Math.round(width * (0.72 + Math.random() * 0.18));
-    frame.style.width = `${width}px`;
-    frame.style.height = `${height}px`;
+  const mediaQueue = imageCandidates.map(paths => [...paths]);
+  let activeIndex = -1;
 
-    const img = document.createElement('img');
-    const candidatePaths = [...imageCandidates[i]];
-    const setNextImageSource = () => {
-      const nextSrc = candidatePaths.shift();
-      if (nextSrc) {
-        img.src = nextSrc;
+  const updateFrameSize = (naturalW, naturalH) => {
+    const safeW = naturalW || 1;
+    const safeH = naturalH || 1;
+    const maxW = Math.min(window.innerWidth * 0.8, 960);
+    const maxH = Math.min(window.innerHeight * 0.62, 560);
+    const scale = Math.min(maxW / safeW, maxH / safeH, 1);
+    frame.style.width = `${Math.round(safeW * scale)}px`;
+    frame.style.height = `${Math.round(safeH * scale)}px`;
+  };
+
+  const isVideoPath = src => /\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(src || '');
+  const getCurrentMediaSrc = () => video.style.display !== 'none' ? (video.currentSrc || video.src) : (img.currentSrc || img.src);
+
+  const loadMediaFromPaths = paths => new Promise(resolve => {
+    const candidates = [...paths];
+    const tryNext = () => {
+      const src = candidates.shift();
+      if (!src) {
+        resolve(null);
+        return;
       }
-    };
-    img.alt = 'Vault memory';
-    img.loading = 'eager';
-    img.onerror = setNextImageSource;
-    setNextImageSource();
-    frame.appendChild(img);
-    frame.addEventListener('click', () => {
-      openImagePopup(img.currentSrc || img.src);
-    });
-    frame.addEventListener('mouseenter', () => {
-      showHoverImageName(img.currentSrc || img.src);
-    });
-    frame.addEventListener('mouseleave', hideHoverImageName);
 
-    applyCursorHover(frame);
-    folderPhotoLayer.appendChild(frame);
+      if (isVideoPath(src)) {
+        const probeVideo = document.createElement('video');
+        probeVideo.preload = 'metadata';
+        probeVideo.src = src;
+        probeVideo.onloadedmetadata = () => {
+          resolve({ type: 'video', src, width: probeVideo.videoWidth || 16, height: probeVideo.videoHeight || 9 });
+        };
+        probeVideo.onerror = tryNext;
+        return;
+      }
+
+      const probeImg = new Image();
+      probeImg.onload = () => {
+        resolve({ type: 'image', src, width: probeImg.naturalWidth || 1, height: probeImg.naturalHeight || 1 });
+      };
+      probeImg.onerror = tryNext;
+      probeImg.src = src;
+    };
+    tryNext();
+  });
+
+  const scheduleNext = delay => {
+    clearTimeout(vaultFrameAdvanceTimer);
+    vaultFrameAdvanceTimer = window.setTimeout(() => {
+      if (cycleToken !== vaultFrameCycleToken) return;
+      if (vaultLightboxOpen) return;
+      showMediaByStep(1);
+    }, delay);
+  };
+
+  async function showMediaByStep(step = 1) {
+    if (cycleToken !== vaultFrameCycleToken || !mediaQueue.length) return;
+    let attempts = 0;
+    let resolved = null;
+    while (attempts < mediaQueue.length && !resolved) {
+      activeIndex = (activeIndex + step + mediaQueue.length) % mediaQueue.length;
+      resolved = await loadMediaFromPaths(mediaQueue[activeIndex]);
+      attempts += 1;
+    }
+    if (!resolved || cycleToken !== vaultFrameCycleToken) return;
+
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+    img.style.display = 'none';
+    video.style.display = 'none';
+
+    if (resolved.type === 'video') {
+      video.src = resolved.src;
+      video.style.display = 'block';
+      updateFrameSize(resolved.width, resolved.height);
+      video.play().catch(() => {});
+      const fallbackDuration = Math.max(3500, Math.min(12000, (video.duration && Number.isFinite(video.duration) ? video.duration * 1000 : 6000)));
+      scheduleNext(fallbackDuration);
+    } else {
+      img.src = resolved.src;
+      img.style.display = 'block';
+      updateFrameSize(resolved.width, resolved.height);
+      scheduleNext(5000);
+    }
   }
+
+  video.addEventListener('ended', () => {
+    if (cycleToken !== vaultFrameCycleToken) return;
+    if (vaultLightboxOpen) return;
+    showMediaByStep(1);
+  });
+  prevBtn.addEventListener('click', () => {
+    showMediaByStep(-1);
+  });
+  nextBtn.addEventListener('click', () => {
+    showMediaByStep(1);
+  });
+
+  frame.addEventListener('click', () => {
+    const currentSrc = getCurrentMediaSrc();
+    if (!currentSrc) return;
+    openImagePopup(currentSrc);
+  });
+  frame.addEventListener('mouseenter', () => {
+    showHoverImageName(getCurrentMediaSrc());
+  });
+  frame.addEventListener('mouseleave', hideHoverImageName);
+
+  applyCursorHover(frame);
+  applyCursorHover(prevBtn);
+  applyCursorHover(nextBtn);
+  folderPhotoLayer.appendChild(frame);
+  folderPhotoLayer.appendChild(navControls);
+  resumeVaultFrameCarousel = () => {
+    if (cycleToken !== vaultFrameCycleToken) return;
+    const showingVideo = video.style.display !== 'none';
+    if (showingVideo) {
+      video.play().catch(() => {});
+      const fallbackDuration = Math.max(3500, Math.min(12000, (video.duration && Number.isFinite(video.duration) ? video.duration * 1000 : 6000)));
+      scheduleNext(fallbackDuration);
+    } else {
+      scheduleNext(5000);
+    }
+  };
+  showMediaByStep(1);
 }
 
 function openFolderPage(folderName) {
@@ -3576,34 +4042,70 @@ function openFolderPage(folderName) {
     closeEventsDropdown();
   }
   renderRandomPhotoFrames(folderName);
+  folderPage.style.pointerEvents = 'auto';
+  folderPage.style.opacity = '1';
   folderPage.classList.add('active');
   folderPage.setAttribute('aria-hidden', 'false');
   document.body.classList.add('folder-grid-active');
+  sceneEl.style.pointerEvents = 'none';
+  statusEl.style.pointerEvents = 'none';
   statusEl.classList.add('hide');
 }
 
 function closeFolderPage() {
+  vaultFrameCycleToken += 1;
+  clearTimeout(vaultFrameAdvanceTimer);
+  resumeVaultFrameCarousel = null;
+  folderPhotoLayer.innerHTML = '';
   closeImagePopup();
   hideHoverImageName();
   closeEventsDropdown();
+  folderPage.style.pointerEvents = 'none';
+  folderPage.style.opacity = '0';
   folderPage.classList.remove('active');
   folderPage.setAttribute('aria-hidden', 'true');
   document.body.classList.remove('folder-grid-active');
+  sceneEl.style.pointerEvents = 'auto';
+  statusEl.style.pointerEvents = 'auto';
+  folderGrid.style.pointerEvents = 'auto';
   statusEl.classList.remove('hide');
 }
 
 function openImagePopup(src) {
   if (!src) return;
+  vaultLightboxOpen = true;
+  clearTimeout(vaultFrameAdvanceTimer);
   hideHoverImageName();
-  imageLightboxImg.src = src;
+  const isVideo = /\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(src);
+  if (isVideo) {
+    imageLightboxImg.style.display = 'none';
+    imageLightboxVideo.style.display = 'block';
+    imageLightboxVideo.src = src;
+    imageLightboxVideo.currentTime = 0;
+    imageLightboxVideo.play().catch(() => {});
+  } else {
+    imageLightboxVideo.pause();
+    imageLightboxVideo.removeAttribute('src');
+    imageLightboxVideo.style.display = 'none';
+    imageLightboxImg.style.display = 'block';
+    imageLightboxImg.src = src;
+  }
   imageLightbox.classList.add('active');
   imageLightbox.setAttribute('aria-hidden', 'false');
 }
 
 function closeImagePopup() {
+  vaultLightboxOpen = false;
   imageLightbox.classList.remove('active');
   imageLightbox.setAttribute('aria-hidden', 'true');
   imageLightboxImg.removeAttribute('src');
+  imageLightboxVideo.pause();
+  imageLightboxVideo.removeAttribute('src');
+  imageLightboxVideo.style.display = 'none';
+  imageLightboxImg.style.display = 'block';
+  if (typeof resumeVaultFrameCarousel === 'function') {
+    resumeVaultFrameCarousel();
+  }
 }
 </script>
 
@@ -3791,7 +4293,15 @@ resize();
 window.addEventListener('resize', resize);
 document.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
 
-const PARTICLE_COUNT = 220;
+const BASE_PARTICLE_COUNT = 300;
+function getResponsiveMainParticleCount(baseCount) {
+  const desktopArea = 1920 * 1080;
+  const currentArea = Math.max(window.innerWidth * window.innerHeight, 1);
+  const areaScale = Math.min(1, currentArea / desktopArea);
+  const minCount = 70;
+  return Math.max(minCount, Math.round(baseCount * areaScale));
+}
+const PARTICLE_COUNT = getResponsiveMainParticleCount(BASE_PARTICLE_COUNT);
 for (let i = 0; i < PARTICLE_COUNT; i++) {
   particles.push({
     x: Math.random() * window.innerWidth,
@@ -3799,7 +4309,7 @@ for (let i = 0; i < PARTICLE_COUNT; i++) {
     vx: (Math.random() - 0.5) * 0.3,
     vy: (Math.random() - 0.5) * 0.3,
     r: Math.random() * 1.8 + 0.7,
-    opacity: Math.random() * 0.5 + 0.28,
+    opacity: Math.random() * 0.4 + 0.22,
     color: Math.random() > 0.5 ? '242,92,5' : '255,157,61'
   });
 }
@@ -3986,12 +4496,11 @@ function setActiveExperience(id) {
 experienceEntries.forEach(entry => {
   entry.addEventListener('mouseenter', () => setActiveExperience(entry.dataset.experience));
   entry.addEventListener('focus', () => setActiveExperience(entry.dataset.experience));
-  entry.addEventListener('click', () => {
-    if (entry.dataset.experience === 'k1000') {
-      window.open('https://k-1000.vercel.app/', '_blank', 'noopener,noreferrer');
-    }
-    if (entry.dataset.experience === 'elabs') {
-      window.open('https://elabskiit.in/', '_blank', 'noopener,noreferrer');
+  entry.addEventListener('click', e => {
+    const frameHotspot = e.target.closest('.experience-entry-frame-hotspot');
+    const link = frameHotspot?.dataset.link;
+    if (link) {
+      window.open(link, '_blank', 'noopener,noreferrer');
     }
   });
 });
@@ -4079,14 +4588,10 @@ window.addEventListener('scroll', () => {
 const vaultOverlay = document.getElementById('vault-overlay');
 const vaultOverlayFrame = document.getElementById('vault-overlay-frame');
 const vaultTemplate = document.getElementById('vault-srcdoc-template');
-let vaultBooted = false;
 
 function openVaultOverlay() {
   if (!vaultOverlay || !vaultOverlayFrame || !vaultTemplate) return;
-  if (!vaultBooted) {
-    vaultOverlayFrame.srcdoc = vaultTemplate.innerHTML.trim();
-    vaultBooted = true;
-  }
+  vaultOverlayFrame.srcdoc = vaultTemplate.innerHTML.trim();
   vaultOverlay.classList.add('active');
   vaultOverlay.setAttribute('aria-hidden', 'false');
   document.body.classList.add('vault-open');
@@ -4099,12 +4604,18 @@ function closeVaultOverlay() {
   document.body.classList.remove('vault-open');
 }
 
-document.querySelectorAll('a[href="vault.html"]').forEach(link => {
+const vaultTriggerLinks = Array.from(document.querySelectorAll('a.about-card-btn, a.project-link'))
+  .filter(link => {
+    const href = link.getAttribute('href') || '';
+    return href.includes('vault.html') || link.dataset.vaultTrigger === 'true';
+  });
+
+vaultTriggerLinks.forEach(link => {
+  link.dataset.vaultTrigger = 'true';
   link.addEventListener('click', e => {
     e.preventDefault();
     openVaultOverlay();
   });
-  link.setAttribute('href', '#');
 });
 
 if (vaultOverlay) {

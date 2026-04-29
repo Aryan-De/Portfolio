@@ -59,6 +59,8 @@ footer {
   }
 
   section {
+    padding-top: 4.25rem !important;
+    padding-bottom: 5rem !important;
     padding-left: 1.35rem !important;
     padding-right: 1.35rem !important;
   }
@@ -176,7 +178,7 @@ footer {
   }
 
   section {
-    padding: 4.5rem 1rem 5.3rem !important;
+    padding: 3.8rem 1rem 4.3rem !important;
   }
 
   #hero {
@@ -309,7 +311,7 @@ footer {
   }
 
   section {
-    padding: 4.2rem 0.85rem 5rem !important;
+    padding: 3.4rem 0.85rem 3.9rem !important;
   }
 
   #hero {
